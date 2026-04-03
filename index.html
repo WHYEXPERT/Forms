@@ -115,11 +115,6 @@
       </div>
 
       <div class="field">
-        <label for="age">Age</label>
-        <input type="number" id="age" required placeholder="18">
-      </div>
-
-      <div class="field">
         <label for="reason">Why should we choose you?</label>
         <textarea id="reason" required></textarea>
       </div>
@@ -135,13 +130,12 @@
   </div>
 
   <script>
-    const webhookURL = "https://discord.com/api/webhooks/1489641846584901889/Y5LvK773lWQ6xx5j2Ff4tTkHvmYDNiftpg1DHgL8I7Hv86WBmhWCzHfimgCjfQ3oVF9z";
+    const webhookURL = "PASTE_YOUR_DISCORD_WEBHOOK_HERE";
 
     document.getElementById("applicationForm").addEventListener("submit", async (e) => {
       e.preventDefault();
 
       const discord = document.getElementById("discord").value;
-      const age = document.getElementById("age").value;
       const reason = document.getElementById("reason").value;
       const unique = document.getElementById("unique").value;
       const status = document.getElementById("status");
@@ -155,11 +149,6 @@
               {
                 name: "Discord Username",
                 value: discord,
-                inline: true
-              },
-              {
-                name: "Age",
-                value: age,
                 inline: true
               },
               {
@@ -198,3 +187,4 @@
   </script>
 </body>
 </html>
+
