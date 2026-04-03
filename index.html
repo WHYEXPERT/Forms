@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Federal Guard Authority - Application Form</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b1120, #111827);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px 20px;
+      color: white;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 700px;
+      background: rgba(17, 24, 39, 0.96);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+
+    h1 {
+      color: #38bdf8;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      margin-bottom: 30px;
+      line-height: 1.6;
+    }
+
+    .field {
+      margin-bottom: 22px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 10px;
+      font-weight: bold;
+      color: #e5e7eb;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      background: #1e293b;
+      color: white;
+      font-size: 15px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+
+    button {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 14px;
+      background: #38bdf8;
+      color: #0f172a;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #67d3ff;
+    }
+
+    .status {
+      margin-top: 18px;
+      text-align: center;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Federal Guard Authority</h1>
+    <p class="subtitle">
+      Fill out the application below if you want to become part of our guard team. We are looking for loyal, active and determined people.
+    </p>
+
+    <form id="applicationForm">
+      <div class="field">
+        <label for="discord">Discord Username</label>
+        <input type="text" id="discord" required placeholder="ExampleUser#0001">
+      </div>
+
+      <div class="field">
+        <label for="age">Age</label>
+        <input type="number" id="age" required placeholder="18">
+      </div>
+
+      <div class="field">
+        <label for="reason">Why should we choose you?</label>
+        <textarea id="reason" required></textarea>
+      </div>
+
+      <div class="field">
+        <label for="unique">What makes you stand out from other applicants?</label>
+        <textarea id="unique" required></textarea>
+      </div>
+
+      <button type="submit">Submit Application</button>
+      <div class="status" id="status"></div>
+    </form>
+  </div>
+
+  <script>
+    const webhookURL = "https://discord.com/api/webhooks/1489641846584901889/Y5LvK773lWQ6xx5j2Ff4tTkHvmYDNiftpg1DHgL8I7Hv86WBmhWCzHfimgCjfQ3oVF9z";
+
+    document.getElementById("applicationForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const discord = document.getElementById("discord").value;
+      const age = document.getElementById("age").value;
+      const reason = document.getElementById("reason").value;
+      const unique = document.getElementById("unique").value;
+      const status = document.getElementById("status");
+
+      const payload = {
+        embeds: [
+          {
+            title: "New Federal Guard Authority Application",
+            color: 3447003,
+            fields: [
+              {
+                name: "Discord Username",
+                value: discord,
+                inline: true
+              },
+              {
+                name: "Age",
+                value: age,
+                inline: true
+              },
+              {
+                name: "Why should we choose you?",
+                value: reason
+              },
+              {
+                name: "What makes you stand out from other applicants?",
+                value: unique
+              }
+            ],
+            timestamp: new Date().toISOString()
+          }
+        ]
+      };
+
+      try {
+        const response = await fetch(webhookURL, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        if (response.ok) {
+          status.textContent = "Application submitted successfully.";
+          document.getElementById("applicationForm").reset();
+        } else {
+          status.textContent = "Something went wrong while sending the application.";
+        }
+      } catch (err) {
+        status.textContent = "Unable to connect to Discord webhook.";
+      }
+    });
+  </script>
+</body>
+</html>
